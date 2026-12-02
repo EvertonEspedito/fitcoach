@@ -1,0 +1,52 @@
+name: Aplicativo
+
+on:
+  push:
+    paths: ["mobile/**", ".github/workflows/mobile.yml"]
+  pull_request:
+    paths: ["mobile/**", ".github/workflows/mobile.yml"]
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: "Endereço da API usado no APK (terminado em /api/v1/)"
+        required: false
+        default: "http://10.0.2.2:8000/api/v1/"
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Criar plataformas
+        run: python3 tool/setup_platforms.py
+      - name: Dependências
+        run: flutter pub get
+      - name: Gerar código do banco local
+        run: dart run build_runner build
+      - name: Análise estática
+        run: flutter analyze --no-fatal-infos
+      - name: Testes
+        run: flutter test
+      - name: APK de teste
+        env:
+          # Via variável: a entrada não é interpretada pelo shell.
+          API_BASE_URL: ${{ inputs.api_base_url || 'http://10.0.2.2:8000/api/v1/' }}
+        run: flutter build apk --debug --dart-define=API_BASE_URL="$API_BASE_URL"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fitcoach-debug-apk
+          path: mobile/build/app/outputs/flutter-apk/app-debug.apk

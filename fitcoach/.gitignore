@@ -1,0 +1,25 @@
+# Segredos e ambiente
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Banco e arquivos gerados
+*.sqlite3
+backend/staticfiles/
+*.log
+
+# Editores e sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

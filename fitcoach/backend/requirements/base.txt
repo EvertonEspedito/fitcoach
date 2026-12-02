@@ -1,0 +1,12 @@
+# Versões consultadas em 28/11/2026.
+Django>=5.2.19,<5.3
+djangorestframework==3.18.3
+djangorestframework-simplejwt==5.5.1
+
+# Faixas amplas: as versões exatas ainda precisam ser travadas após a
+# primeira instalação bem-sucedida (pip freeze > requirements/lock.txt).
+django-cors-headers>=4.4,<5
+django-environ>=0.11,<1
+drf-spectacular>=0.28,<1
+argon2-cffi>=23.1
+tzdata>=2025.1
